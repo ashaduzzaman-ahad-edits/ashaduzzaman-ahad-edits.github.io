@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mdashaahad.github.io/sitemap.xml
+Sitemap: https://ashaduzzaman-ahad-edits.github.io/sitemap.xml

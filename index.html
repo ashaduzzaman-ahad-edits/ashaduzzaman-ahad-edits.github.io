@@ -696,18 +696,42 @@
 
   /* featured solo (one big promo) + compact reels */
   .video-grid.solo{grid-template-columns:1fr}
-  /* personal reels trio: reel | heading + profile link | reel */
-  .reels-trio{display:grid;grid-template-columns:minmax(0,280px) 1fr minmax(0,280px);gap:28px;align-items:center}
-  .reels-middle{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-  .reels-middle .work-group-head{margin-bottom:0}
+  /* personal reels slide carousel: small cards, newest first, click-to-play */
+  .reels-carousel{position:relative}
+  .reels-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    padding:6px 2px 16px;justify-content:safe center;cursor:grab;scrollbar-width:thin;
+    scrollbar-color:rgba(227,179,65,.45) transparent;-webkit-overflow-scrolling:touch}
+  .reels-track.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .reels-track::-webkit-scrollbar{height:6px}
+  .reels-track::-webkit-scrollbar-thumb{background:rgba(227,179,65,.45);border-radius:3px}
+  .reels-track .vcard{flex:0 0 190px;scroll-snap-align:start}
+  .reels-track .vmeta{padding:12px 13px 13px}
+  .reels-track .vmeta h4{font-size:13.5px}
+  .reels-track .vmeta p{font-size:12px}
+  .reel-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer;display:block}
+  .reel-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .reel-play .play-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transition:transform .18s ease,border-color .18s ease}
+  .reel-play:hover .play-ring{transform:translate(-50%,-50%) scale(1.1);border-color:var(--gold)}
+  .reel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .reels-arrow{position:absolute;top:38%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line-strong);background:rgba(10,16,28,.88);color:var(--text);font-size:22px;line-height:1;
+    display:grid;place-items:center;cursor:pointer;transition:border-color .2s ease,opacity .2s ease}
+  .reels-arrow:hover{border-color:var(--gold)}
+  .reels-arrow:disabled{opacity:.28;cursor:default}
+  .reels-arrow.prev{left:-8px}
+  .reels-arrow.next{right:-8px}
+  .reels-profile{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin-top:6px}
+  @media (max-width:640px){
+    .reels-track{gap:12px;justify-content:flex-start}
+    .reels-track .vcard{flex-basis:140px}
+    .reels-arrow{width:38px;height:38px;font-size:19px}
+    .reels-arrow.prev{left:2px}
+    .reels-arrow.next{right:2px}
+  }
   .profile-link{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border:1px solid var(--line-strong);border-radius:999px;color:var(--text);font-weight:700;font-size:15px;text-decoration:none;transition:border-color .3s ease,background .3s ease}
   .profile-link:hover{border-color:var(--gold);background:rgba(212,175,55,.08)}
   .profile-link svg{width:18px;height:18px;color:var(--gold)}
   .profile-note{color:var(--muted);font-size:14.5px;margin:0}
-  @media (max-width:919px){
-    .reels-trio{grid-template-columns:1fr;gap:24px}
-    .reels-trio .vcard{max-width:300px;margin:0 auto;width:100%}
-  }
 
 
   /* education cards: organized grid + motion */
@@ -1181,32 +1205,42 @@
         </div>
       </div>
 
-<!-- Personal Profile Reels -->
+<!-- Personal Profile Reels (slide carousel, newest first; add new reel card as first child of #personalReelsTrack) -->
       <div class="work-group" data-group="personal">
-        <div class="reels-trio">
-          <article class="vcard">
+        <div class="work-group-head"><h3>PERSONAL PROFILE REELS</h3><span class="count" id="personalReelsCount">02 REELS &middot; SLIDE &rarr;</span>
+          <p>Short editing-tips reels published on the personal Facebook profile — new reels are added here as they are published. Slide to see them all; tap a reel to play it here.</p></div>
+        <div class="reels-carousel">
+          <button class="reels-arrow prev" id="reelsPrev" type="button" aria-label="Previous reels">&#8249;</button>
+          <div class="reels-track" id="personalReelsTrack" aria-label="Personal profile reels, slide sideways">
+          <article class="vcard reel-card">
             <div class="vmedia r916t">
-              <video src="reel-01-lag-free-editing.mp4" title="Reel 01 — Lag-free editing (Playback Resolution 1/4 + Render In to Out)" controls preload="metadata" playsinline></video>
-            </div>
-            <div class="vmeta"><h4>Reel 01 — Lag-free editing</h4><p>13 Dec 2026 · 23.4s</p>
-              <div class="tagrow"><span class="vtag gold">Personal Reel</span></div></div>
-          </article>
-          <div class="reels-middle">
-            <div class="work-group-head"><h3>PERSONAL PROFILE REELS</h3><span class="count">02 REELS · PLAY ON PAGE</span>
-              <p>Short editing-tips reels published on the personal Facebook profile — new reels are added here as they are published.</p></div>
-            <a class="profile-link" href="https://facebook.com/crystal.ahad0" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            <span>Crystal Ahad on Facebook</span>
-          </a>
-            <p class="profile-note">A new editing tip every day — visit the profile to see them all.</p>
-          </div>
-          <article class="vcard">
-            <div class="vmedia r916t">
-              <video src="reel-02-speed-ramp-cinematic-slow-motion.mp4" title="Reel 02 — Speed ramp, cinematic slow motion" controls preload="metadata" playsinline></video>
+              <button class="reel-play" type="button" data-src="reel-02-speed-ramp-cinematic-slow-motion.mp4" data-title="Reel 02 &mdash; Speed ramp, cinematic slow motion" aria-label="Play Reel 02 &mdash; Speed ramp, cinematic slow motion">
+                <img src="thumbs/reel-02-speed-ramp-cinematic-slow-motion.jpg" alt="Reel 02 &mdash; Speed ramp, cinematic slow motion" loading="lazy">
+                <span class="play-ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
             </div>
             <div class="vmeta"><h4>Reel 02 &mdash; Speed ramp, cinematic slow motion</h4><p>16 Dec 2026 &middot; 27.0s</p>
               <div class="tagrow"><span class="vtag gold">Personal Reel</span></div></div>
           </article>
+          <article class="vcard reel-card">
+            <div class="vmedia r916t">
+              <button class="reel-play" type="button" data-src="reel-01-lag-free-editing.mp4" data-title="Reel 01 — Lag-free editing" aria-label="Play Reel 01 — Lag-free editing">
+                <img src="thumbs/reel-01-lag-free-editing.jpg" alt="Reel 01 — Lag-free editing" loading="lazy">
+                <span class="play-ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </div>
+            <div class="vmeta"><h4>Reel 01 — Lag-free editing</h4><p>13 Dec 2026 · 23.4s</p>
+              <div class="tagrow"><span class="vtag gold">Personal Reel</span></div></div>
+          </article>
+          </div>
+          <button class="reels-arrow next" id="reelsNext" type="button" aria-label="Next reels">&#8250;</button>
+        </div>
+        <div class="reels-profile">
+          <a class="profile-link" href="https://facebook.com/crystal.ahad0" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <span>Crystal Ahad on Facebook</span>
+          </a>
+          <p class="profile-note">A new editing tip every day — visit the profile to see them all.</p>
         </div>
       </div>
 
@@ -1886,5 +1920,52 @@ document.querySelectorAll('[data-filter-link]').forEach(function(chip){
 
 </script>
 
+<script>
+(function(){
+  var track=document.getElementById('personalReelsTrack');
+  if(!track) return;
+  var prev=document.getElementById('reelsPrev'), next=document.getElementById('reelsNext');
+  var count=document.getElementById('personalReelsCount');
+  var cards=track.querySelectorAll('.reel-card').length;
+  if(count) count.textContent=String(cards).padStart(2,'0')+' REELS \u00B7 SLIDE \u2192';
+  function updateArrows(){
+    var max=track.scrollWidth-track.clientWidth-4;
+    if(prev) prev.disabled=track.scrollLeft<=4;
+    if(next) next.disabled=track.scrollLeft>=max;
+  }
+  function slide(dir){ track.scrollBy({left:dir*Math.max(220,track.clientWidth*0.8),behavior:'smooth'}); }
+  if(prev) prev.addEventListener('click',function(){slide(-1);});
+  if(next) next.addEventListener('click',function(){slide(1);});
+  track.addEventListener('scroll',updateArrows,{passive:true});
+  window.addEventListener('resize',updateArrows);
+  updateArrows();
+  var down=false,startX=0,startScroll=0,dragged=false;
+  track.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse') return;
+    down=true;dragged=false;startX=e.clientX;startScroll=track.scrollLeft;
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!down) return;
+    var dx=e.clientX-startX;
+    if(Math.abs(dx)>6){dragged=true;track.classList.add('dragging');}
+    if(dragged) track.scrollLeft=startScroll-dx;
+  });
+  window.addEventListener('pointerup',function(){
+    down=false;track.classList.remove('dragging');
+    setTimeout(function(){dragged=false;},50);
+  });
+  track.addEventListener('click',function(e){
+    if(dragged) return;
+    var btn=e.target.closest('.reel-play');
+    if(!btn) return;
+    var v=document.createElement('video');
+    v.src=btn.getAttribute('data-src');
+    v.title=btn.getAttribute('data-title')||'';
+    v.controls=true;v.autoplay=true;v.playsInline=true;v.className='reel-video';
+    btn.parentNode.replaceChild(v,btn);
+    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+  });
+})();
+</script>
 </body>
 </html>

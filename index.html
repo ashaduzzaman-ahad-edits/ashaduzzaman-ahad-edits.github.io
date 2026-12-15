@@ -2053,8 +2053,18 @@ document.querySelectorAll('[data-filter-link]').forEach(function(chip){
       }
     });
   }
-  document.querySelectorAll('video').forEach(function(v){
-    v.addEventListener('play', function(){ pauseOthers(v); });
+  document.addEventListener('play', function(e){
+    if(e.target && e.target.tagName === 'VIDEO'){ pauseOthers(e.target); observe(e.target); }
+  }, true);
+  // Click anywhere on the video frame toggles play/pause (controls bar excluded)
+  document.addEventListener('click', function(e){
+    var v = e.target;
+    if(!v || v.tagName !== 'VIDEO') return;
+    var r = v.getBoundingClientRect();
+    if(e.clientY > r.bottom - 48) return; // bottom controls bar: leave native behaviour
+    e.preventDefault();
+    if(v.paused){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+    else v.pause();
   });
   document.querySelectorAll('.yt-lite').forEach(function(btn){
     btn.addEventListener('click', function(){

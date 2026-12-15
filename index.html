@@ -1954,6 +1954,8 @@
   <button data-target="fiverr"><span class="dot"></span>Fiverr</button>
   <button data-target="services"><span class="dot"></span>Services</button>
   <button data-target="career"><span class="dot"></span>Career Journey</button>
+  <button data-href="/blog/"><span class="dot"></span>Blog</button>
+  <button data-target="faq"><span class="dot"></span>FAQ</button>
   <button data-target="contact"><span class="dot"></span>Contact</button>
 </div>
 <script>
@@ -1966,14 +1968,16 @@ document.querySelectorAll('[data-filter-link]').forEach(function(chip){
 });
   // Section Dial: rotates like a camera mode dial as you scroll, highlights current section
   (function(){
-    var sections = ['work','about','fiverr','services','career','contact'];
-    var names = {work:'Work',about:'About',fiverr:'Fiverr',services:'Services',career:'Career',contact:'Contact'};
+    var sections = ['work','about','fiverr','services','career','faq','contact'];
+    var names = {work:'Work',about:'About',fiverr:'Fiverr',services:'Services',career:'Career',faq:'FAQ',contact:'Contact'};
     var dial = document.getElementById('secDial'), needle = document.getElementById('secNeedle'),
         label = document.getElementById('secDialName'), list = document.getElementById('secDialList');
     if(!dial) return;
     dial.addEventListener('click', function(){ list.classList.toggle('open'); });
     list.querySelectorAll('button').forEach(function(btn){
       btn.addEventListener('click', function(){
+        var href = btn.getAttribute('data-href');
+        if(href){ window.location.href = href; return; }
         var el = document.getElementById(btn.getAttribute('data-target'));
         if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
         list.classList.remove('open');

@@ -15,6 +15,7 @@
   gtag('config', 'G-R5C5V49TL8');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0F2340" />
 <title>Md. Ashaduzzaman Ahad (আসাদুজ্জামান আহাদ) — Video Editor in Bangladesh | Dhaka</title>
@@ -830,6 +831,12 @@
   .vmedia.r916{aspect-ratio:9/16}
   .vmedia.r916t{aspect-ratio:9/17}
   .vmedia iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .yt-lite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}
+  .yt-lite::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+  .yt-lite .yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:12px;background:rgba(227,179,65,.92);display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease}
+  .yt-lite:hover .yt-play{transform:translate(-50%,-50%) scale(1.08);background:var(--gold-soft)}
+  .yt-lite .yt-play::after{content:"";border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #081426;margin-left:4px}
+  .yt-lite .yt-label{position:absolute;left:14px;bottom:12px;color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);padding:6px 11px;border-radius:999px}
   .vmeta{padding:15px 17px 17px}
   .vmeta h4{margin:0 0 4px;font-size:15.5px;font-weight:800;line-height:1.35}
   .vmeta p{margin:0;color:var(--faint);font-size:13px}
@@ -1233,7 +1240,7 @@
         <div class="frame ratio-16x9 cinema">
           <span class="rec" aria-hidden="true"><i></i>PLAY</span>
           <span class="cine-bar" aria-hidden="true"><span class="tri">▶</span> Showreel — T Sports · 2021</span>
-          <iframe src="https://www.youtube.com/embed/y1FtYNHVZC0" title="Highlights | Bangladesh vs Oman | Warm Up Match | T Sports (2021)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <button type="button" class="yt-lite" data-yt="y1FtYNHVZC0" style="background-image:url(thumbs/yt-y1FtYNHVZC0.jpg)" aria-label="Play video: Highlights | Bangladesh vs Oman | Warm Up Match | T Sports (2021)" title="Highlights | Bangladesh vs Oman | Warm Up Match | T Sports (2021)"><span class="yt-play" aria-hidden="true"></span><span class="yt-label">▶ YOUTUBE</span></button>
         </div>
       </div>
     </div>
@@ -1343,7 +1350,7 @@
         <div class="video-grid">
           <article class="vcard">
             <div class="vmedia r16">
-              <iframe src="https://www.youtube.com/embed/y1FtYNHVZC0" title="Highlights | Bangladesh vs Oman | Warm Up Match | T Sports" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <button type="button" class="yt-lite" data-yt="y1FtYNHVZC0" style="background-image:url(thumbs/yt-y1FtYNHVZC0.jpg)" aria-label="Play video: Highlights | Bangladesh vs Oman | Warm Up Match | T Sports" title="Highlights | Bangladesh vs Oman | Warm Up Match | T Sports"><span class="yt-play" aria-hidden="true"></span><span class="yt-label">▶ YOUTUBE</span></button>
             </div>
             <div class="vmeta"><h4>Highlights | Bangladesh vs Oman | Warm Up Match | T Sports</h4><p>2021 · Match highlights · YouTube</p>
               <p style="margin-top:6px;color:var(--muted)">Credit: T Sports</p>
@@ -1351,7 +1358,7 @@
           </article>
           <article class="vcard">
             <div class="vmedia r16">
-              <iframe src="https://www.youtube.com/embed/G-bLsrNHcpE" title="Highlights | Bangladesh vs Sri Lanka | SAFF U-19 Women's Championship | T Sports" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <button type="button" class="yt-lite" data-yt="G-bLsrNHcpE" style="background-image:url(thumbs/yt-G-bLsrNHcpE.jpg)" aria-label="Play video: Highlights | Bangladesh vs Sri Lanka | SAFF U-19 Women's Championship | T Sports" title="Highlights | Bangladesh vs Sri Lanka | SAFF U-19 Women's Championship | T Sports"><span class="yt-play" aria-hidden="true"></span><span class="yt-label">▶ YOUTUBE</span></button>
             </div>
             <div class="vmeta"><h4>Highlights | Bangladesh vs Sri Lanka | SAFF U-19 Women's Championship | T Sports</h4><p>2021 · Match highlights · YouTube</p>
               <p style="margin-top:6px;color:var(--muted)">Credit: T Sports</p>
@@ -2030,6 +2037,20 @@ document.querySelectorAll('[data-filter-link]').forEach(function(chip){
     var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
   });
 })();
+</script>
+<script>
+document.querySelectorAll('.yt-lite').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var id = btn.getAttribute('data-yt');
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    f.title = btn.getAttribute('title') || 'YouTube video';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    btn.replaceWith(f);
+  });
+});
 </script>
 </body>
 </html>

@@ -2039,18 +2039,51 @@ document.querySelectorAll('[data-filter-link]').forEach(function(chip){
 })();
 </script>
 <script>
-document.querySelectorAll('.yt-lite').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var id = btn.getAttribute('data-yt');
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-    f.title = btn.getAttribute('title') || 'YouTube video';
-    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    f.allowFullscreen = true;
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    btn.replaceWith(f);
+(function(){
+  // One video at a time + auto-pause when scrolled off-screen
+  var ytFrames = [];
+  function pauseOthers(except){
+    document.querySelectorAll('video').forEach(function(v){
+      if(v !== except && !v.paused) v.pause();
+    });
+    ytFrames = ytFrames.filter(function(f){ return document.contains(f); });
+    ytFrames.forEach(function(f){
+      if(f !== except && f.contentWindow){
+        f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*');
+      }
+    });
+  }
+  document.querySelectorAll('video').forEach(function(v){
+    v.addEventListener('play', function(){ pauseOthers(v); });
   });
-});
+  document.querySelectorAll('.yt-lite').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      pauseOthers(null);
+      var id = btn.getAttribute('data-yt');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&enablejsapi=1';
+      f.title = btn.getAttribute('title') || 'YouTube video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      btn.replaceWith(f);
+      ytFrames.push(f);
+      observe(f);
+    });
+  });
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.intersectionRatio < 0.25){
+        if(e.target.tagName === 'VIDEO' && !e.target.paused) e.target.pause();
+        if(e.target.tagName === 'IFRAME' && e.target.contentWindow){
+          e.target.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*');
+        }
+      }
+    });
+  }, {threshold:[0,0.25,0.5]}) : null;
+  function observe(el){ if(io) io.observe(el); }
+  document.querySelectorAll('video').forEach(observe);
+})();
 </script>
 </body>
 </html>

@@ -1072,11 +1072,11 @@
     .cert-grid img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
     .cert-grid figcaption{margin-top:8px;font-size:13px;opacity:.8}
     @media(max-width:479px){.cert-grid{grid-template-columns:1fr}}
-    html.cert-anim .cert-grid figure{opacity:0;transition:opacity .95s ease,transform .95s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+    html.cert-anim .cert-grid figure{opacity:0;transition:opacity 1.8s ease,transform 1.8s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
     html.cert-anim .cert-grid figure:nth-child(1){transform:translate(-80px,-56px)}
-    html.cert-anim .cert-grid figure:nth-child(2){transform:translate(80px,-56px);transition-delay:.14s}
-    html.cert-anim .cert-grid figure:nth-child(3){transform:translate(-80px,56px);transition-delay:.28s}
-    html.cert-anim .cert-grid figure:nth-child(4){transform:translate(80px,56px);transition-delay:.42s}
+    html.cert-anim .cert-grid figure:nth-child(2){transform:translate(80px,-56px);transition-delay:.25s}
+    html.cert-anim .cert-grid figure:nth-child(3){transform:translate(-80px,56px);transition-delay:.5s}
+    html.cert-anim .cert-grid figure:nth-child(4){transform:translate(80px,56px);transition-delay:.75s}
     html.cert-anim .cert-grid.in figure{opacity:1;transform:none}
     @media(prefers-reduced-motion:reduce){html.cert-anim .cert-grid figure{opacity:1;transform:none;transition:none}}
     /* Certificate lightbox */
@@ -2221,9 +2221,10 @@ document.querySelectorAll('[data-filter-link]').forEach(function(chip){
   if(reduce||!('IntersectionObserver' in window)) return;
   var done=false;
   function show(){ if(done) return; done=true; requestAnimationFrame(function(){requestAnimationFrame(function(){grid.classList.add('in');});}); }
+  var need=Math.min(0.35,(window.innerHeight*0.55)/Math.max(grid.offsetHeight,1));
   var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ show(); io.disconnect(); } });
-  },{threshold:0.12,rootMargin:'0px 0px -12% 0px'});
+    entries.forEach(function(e){ if(e.isIntersecting&&e.intersectionRatio>=need){ show(); io.disconnect(); } });
+  },{threshold:[0,0.1,0.2,0.35,0.5],rootMargin:'0px 0px -18% 0px'});
   io.observe(grid);
 })();
 </script>

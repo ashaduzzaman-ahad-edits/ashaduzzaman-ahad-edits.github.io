@@ -1078,6 +1078,7 @@
     html.cert-anim .cert-grid figure:nth-child(3){transform:translate(-80px,56px);transition-delay:.5s}
     html.cert-anim .cert-grid figure:nth-child(4){transform:translate(80px,56px);transition-delay:.75s}
     html.cert-anim .cert-grid.in figure{opacity:1;transform:none}
+    html.cert-anim .cert-grid.reset figure{transition:none}
     @media(prefers-reduced-motion:reduce){html.cert-anim .cert-grid figure{opacity:1;transform:none;transition:none}}
     /* Certificate lightbox */
     .cert-grid a{cursor:zoom-in}
@@ -2219,12 +2220,12 @@ document.querySelectorAll('[data-filter-link]').forEach(function(chip){
   if(!grid) return;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce||!('IntersectionObserver' in window)) return;
-  var done=false;
-  function show(){ if(done) return; done=true; requestAnimationFrame(function(){requestAnimationFrame(function(){grid.classList.add('in');});}); }
+  function show(){ if(grid.classList.contains('in')) return; requestAnimationFrame(function(){requestAnimationFrame(function(){grid.classList.add('in');});}); }
+  function reset(){ if(!grid.classList.contains('in')) return; grid.classList.add('reset'); grid.classList.remove('in'); void grid.offsetWidth; grid.classList.remove('reset'); }
   var need=Math.min(0.35,(window.innerHeight*0.55)/Math.max(grid.offsetHeight,1));
   var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting&&e.intersectionRatio>=need){ show(); io.disconnect(); } });
-  },{threshold:[0,0.1,0.2,0.35,0.5],rootMargin:'0px 0px -18% 0px'});
+    entries.forEach(function(e){ if(e.isIntersecting&&e.intersectionRatio>=need){ show(); } else if(!e.isIntersecting){ reset(); } });
+  },{threshold:[0,0.1,0.2,0.35,0.5,need],rootMargin:'0px 0px -18% 0px'});
   io.observe(grid);
 })();
 </script>

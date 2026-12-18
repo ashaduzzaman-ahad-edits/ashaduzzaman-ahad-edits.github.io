@@ -1072,11 +1072,11 @@
     .cert-grid img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
     .cert-grid figcaption{margin-top:8px;font-size:13px;opacity:.8}
     @media(max-width:479px){.cert-grid{grid-template-columns:1fr}}
-    html.cert-anim .cert-grid figure{opacity:0;transition:opacity 1.8s ease,transform 1.8s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
-    html.cert-anim .cert-grid figure:nth-child(1){transform:translate(-80px,-56px)}
-    html.cert-anim .cert-grid figure:nth-child(2){transform:translate(80px,-56px);transition-delay:.25s}
-    html.cert-anim .cert-grid figure:nth-child(3){transform:translate(-80px,56px);transition-delay:.5s}
-    html.cert-anim .cert-grid figure:nth-child(4){transform:translate(80px,56px);transition-delay:.75s}
+    html.cert-anim .cert-grid figure{opacity:0;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+    html.cert-anim .cert-grid figure:nth-child(1){transform:translate(-40px,-28px)}
+    html.cert-anim .cert-grid figure:nth-child(2){transform:translate(40px,-28px);transition-delay:.15s}
+    html.cert-anim .cert-grid figure:nth-child(3){transform:translate(-40px,28px);transition-delay:.3s}
+    html.cert-anim .cert-grid figure:nth-child(4){transform:translate(40px,28px);transition-delay:.45s}
     html.cert-anim .cert-grid.in figure{opacity:1;transform:none}
     html.cert-anim .cert-grid.reset figure{transition:none}
     @media(prefers-reduced-motion:reduce){html.cert-anim .cert-grid figure{opacity:1;transform:none;transition:none}}

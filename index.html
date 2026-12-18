@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<script>if(!window.matchMedia||!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("cert-anim")}</script>
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=a90a3649-df64-4419-a01f-a3c17e56349c
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
@@ -1071,13 +1072,13 @@
     .cert-grid img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
     .cert-grid figcaption{margin-top:8px;font-size:13px;opacity:.8}
     @media(max-width:479px){.cert-grid{grid-template-columns:1fr}}
-    .cert-grid.anim figure{opacity:0;transition:opacity .85s ease,transform .85s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
-    .cert-grid.anim figure:nth-child(1){transform:translate(-56px,-36px)}
-    .cert-grid.anim figure:nth-child(2){transform:translate(56px,-36px);transition-delay:.12s}
-    .cert-grid.anim figure:nth-child(3){transform:translate(-56px,36px);transition-delay:.24s}
-    .cert-grid.anim figure:nth-child(4){transform:translate(56px,36px);transition-delay:.36s}
-    .cert-grid.anim.in figure{opacity:1;transform:none}
-    @media(prefers-reduced-motion:reduce){.cert-grid.anim figure{opacity:1;transform:none;transition:none}}
+    html.cert-anim .cert-grid figure{opacity:0;transition:opacity .95s ease,transform .95s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+    html.cert-anim .cert-grid figure:nth-child(1){transform:translate(-80px,-56px)}
+    html.cert-anim .cert-grid figure:nth-child(2){transform:translate(80px,-56px);transition-delay:.14s}
+    html.cert-anim .cert-grid figure:nth-child(3){transform:translate(-80px,56px);transition-delay:.28s}
+    html.cert-anim .cert-grid figure:nth-child(4){transform:translate(80px,56px);transition-delay:.42s}
+    html.cert-anim .cert-grid.in figure{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){html.cert-anim .cert-grid figure{opacity:1;transform:none;transition:none}}
     /* Certificate lightbox */
     .cert-grid a{cursor:zoom-in}
     .cert-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.88);padding:24px;box-sizing:border-box}
@@ -2218,14 +2219,12 @@ document.querySelectorAll('[data-filter-link]').forEach(function(chip){
   if(!grid) return;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce||!('IntersectionObserver' in window)) return;
-  grid.classList.add('anim');
   var done=false;
-  function show(){ if(done) return; done=true; grid.classList.add('in'); }
+  function show(){ if(done) return; done=true; requestAnimationFrame(function(){requestAnimationFrame(function(){grid.classList.add('in');});}); }
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ show(); io.disconnect(); } });
-  },{threshold:0.15});
+  },{threshold:0.12,rootMargin:'0px 0px -12% 0px'});
   io.observe(grid);
-  setTimeout(show,3000);
 })();
 </script>
 <script>

@@ -921,10 +921,13 @@
   .brand-grid{display:grid;gap:16px;grid-template-columns:1fr}
   @media (min-width:680px){.brand-grid{grid-template-columns:repeat(2,1fr)}}
   @media (min-width:1020px){.brand-grid{grid-template-columns:repeat(3,1fr)}}
-  .brand-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .18s ease,transform .18s ease}
-  .brand-card:hover{border-color:rgba(227,179,65,.55);transform:translateY(-3px)}
-  .brand-media{display:block;aspect-ratio:4/3;background:#0a1a33}
-  .brand-media img{width:100%;height:100%;object-fit:contain;display:block}
+  .brand-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .3s ease,transform .45s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease}
+  .brand-card:hover{border-color:rgba(227,179,65,.55);transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.4);transition-delay:0ms !important}
+  .brand-card.reveal.in{transition:border-color .3s ease,transform .45s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease,opacity .45s ease}
+  .brand-card.reveal.in:hover{transform:translateY(-4px)}
+  .brand-media{display:block;aspect-ratio:4/3;background:#0a1a33;overflow:hidden}
+  .brand-media img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .55s cubic-bezier(.22,.61,.21,1)}
+  .brand-card:hover .brand-media img{transform:scale(1.045)}
   .brand-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
   /* placeholder media */
   .ph-media{
@@ -2155,7 +2158,7 @@
 
   // Scroll-triggered reveals (subtle, reduced-motion safe)
   var revealEls = document.querySelectorAll(
-    '.sec-head, .about-copy, .about-text, .fact-card, .about-photo, .hire-boost, .tool, .svc, .vcard, .tl-item, .edu, .tst, .contact-panel, .empty-state, .work-group-head, .filters'
+    '.sec-head, .about-copy, .about-text, .fact-card, .about-photo, .hire-boost, .tool, .svc, .vcard, .brand-card, .tl-item, .edu, .tst, .contact-panel, .empty-state, .work-group-head, .filters'
   );
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window)) {
@@ -2174,7 +2177,7 @@
       else if (el.classList.contains('tl-item')) dir = (i % 2 === 0) ? 'from-left' : 'from-right';
       else if (el.classList.contains('contact-panel')) dir = 'from-bottom';
       else if (el.classList.contains('edu') || el.classList.contains('tst')) dir = 'fade-only';
-      else if (el.classList.contains('vcard')) dir = dirs[i % 4];
+      else if (el.classList.contains('vcard') || el.classList.contains('brand-card')) dir = dirs[i % 4];
       else dir = dirs[i % 4];
       el.classList.add(dir);
       el.style.transitionDelay = Math.min((i % 3) * 70, 140) + 'ms';

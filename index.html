@@ -916,6 +916,16 @@
   .vtag{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
     padding:4px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
   .vtag.gold{color:var(--gold-soft);border-color:rgba(227,179,65,.35)}
+
+  /* brand identity gallery */
+  .brand-grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media (min-width:680px){.brand-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1020px){.brand-grid{grid-template-columns:repeat(3,1fr)}}
+  .brand-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .18s ease,transform .18s ease}
+  .brand-card:hover{border-color:rgba(227,179,65,.55);transform:translateY(-3px)}
+  .brand-media{display:block;aspect-ratio:4/3;background:#0a1a33}
+  .brand-media img{width:100%;height:100%;object-fit:contain;display:block}
+  .brand-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
   /* placeholder media */
   .ph-media{
     position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
@@ -1268,6 +1278,7 @@
     </a>
     <nav class="links" aria-label="Primary">
       <a href="#work">Work</a>
+      <a href="#brand">Brand</a>
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#career">Career</a>
@@ -1283,6 +1294,7 @@
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#work">Work</a>
+    <a href="#brand">Brand</a>
     <a href="#about">About</a>
     <a href="#services">Services</a>
     <a href="#career">Career</a>
@@ -1637,6 +1649,73 @@
       </div>
 
 
+    </div>
+  </section>
+
+<section class="block" id="brand">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">Brand Identity &amp; Promotion</p>
+        <h2>CAPTAIN STEEL — FULL BRAND PROJECT</h2>
+        <p>Complete brand promotion for Captain Steel &amp; Re-Rolling Mills — I designed the corporate logo and brand identity, business card, desk calendar, Facebook promotional posts, flyer and the promotional reel. One brand, every visual handled end to end.</p>
+      </div>
+      <div class="brand-grid">
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/01-logo-main.jpg" target="_blank" rel="noopener"><img src="captain-steel/01-logo-main.jpg" alt="Captain Steel logo signage mockup by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Logo Signage</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/02-logo-identity.jpg" target="_blank" rel="noopener"><img src="captain-steel/02-logo-identity.jpg" alt="Captain Steel & Re-Rolling Mills corporate logo by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Corporate Logo</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/04-brand-visual.jpg" target="_blank" rel="noopener"><img src="captain-steel/04-brand-visual.jpg" alt="Captain Steel brand visual identity by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Brand Visual</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/05-business-card.jpg" target="_blank" rel="noopener"><img src="captain-steel/05-business-card.jpg" alt="Captain Steel business card design by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Business Card</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/06-business-card-2.jpg" target="_blank" rel="noopener"><img src="captain-steel/06-business-card-2.jpg" alt="Captain Steel business card back design by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Business Card Back</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/07-calendar.jpg" target="_blank" rel="noopener"><img src="captain-steel/07-calendar.jpg" alt="Captain Steel 2027 desk calendar by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Desk Calendar</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/08-calendar-2.jpg" target="_blank" rel="noopener"><img src="captain-steel/08-calendar-2.jpg" alt="Captain Steel calendar page design, October 2027 by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Calendar Page — October 2027</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/09-calendar-3.jpg" target="_blank" rel="noopener"><img src="captain-steel/09-calendar-3.jpg" alt="Captain Steel calendar page design, June 2027 by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Calendar Page — June 2027</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/10-facebook-post.jpg" target="_blank" rel="noopener"><img src="captain-steel/10-facebook-post.jpg" alt="Captain Steel Facebook promotional post design by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Facebook Post</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/11-flyer.jpg" target="_blank" rel="noopener"><img src="captain-steel/11-flyer.jpg" alt="Captain Steel products and services flyer by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Promotional Flyer</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/12-promotional-reel.jpg" target="_blank" rel="noopener"><img src="captain-steel/12-promotional-reel.jpg" alt="Captain Steel promotional reel editing by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Promotional Reel</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+          <article class="brand-card">
+            <a class="brand-media" href="captain-steel/03-logo-mark.jpg" target="_blank" rel="noopener"><img src="captain-steel/03-logo-mark.jpg" alt="Captain Steel logo mark on dark background by Md. Ashaduzzaman Ahad" loading="lazy"></a>
+            <div class="vmeta"><h4>Logo Mark</h4><p>Captain Steel &amp; Re-Rolling Mills</p></div>
+          </article>
+      </div>
+      <div class="tagrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px">
+        <span class="vtag gold">Brand Identity</span><span class="vtag">Logo Design</span><span class="vtag">Business Card</span><span class="vtag">Calendar</span><span class="vtag">Social Media Post</span><span class="vtag">Flyer</span><span class="vtag">Promotional Reel</span><span class="vtag">Adobe Illustrator</span><span class="vtag">Adobe Photoshop</span>
+      </div>
+      <div class="brand-actions">
+        <a class="btn btn-gold" href="https://www.behance.net/gallery/258293787/Captain-Steel-Brand-Identity-Design" target="_blank" rel="noopener">View Full Project on Behance ↗</a>
+        <a class="btn btn-ghost" href="#contact">Start a Brand Project</a>
+      </div>
     </div>
   </section>
 

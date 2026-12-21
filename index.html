@@ -2125,6 +2125,7 @@
     <nav aria-label="Footer">
       <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="#brand">Brand</a>
       <a href="#career">Career</a>
       <a href="#contact">Contact</a>
       <a href="/blog/">Blog</a>
@@ -2234,6 +2235,7 @@
 </div>
 <div id="secDialList" role="navigation" aria-label="Sections">
   <button data-target="work" class="active"><span class="dot"></span>Work — ভিডিও</button>
+  <button data-target="brand"><span class="dot"></span>Brand</button>
   <button data-target="about"><span class="dot"></span>About Me</button>
   <button data-target="fiverr"><span class="dot"></span>Fiverr</button>
   <button data-target="services"><span class="dot"></span>Services</button>
@@ -2252,8 +2254,8 @@ document.querySelectorAll('[data-filter-link]').forEach(function(chip){
 });
   // Section Dial: rotates like a camera mode dial as you scroll, highlights current section
   (function(){
-    var sections = ['work','about','fiverr','services','career','faq','contact'];
-    var names = {work:'Work',about:'About',fiverr:'Fiverr',services:'Services',career:'Career',faq:'FAQ',contact:'Contact'};
+    var sections = ['work','brand','about','fiverr','services','career','faq','contact'];
+    var names = {work:'Work',brand:'Brand',about:'About',fiverr:'Fiverr',services:'Services',career:'Career',faq:'FAQ',contact:'Contact'};
     var dial = document.getElementById('secDial'), needle = document.getElementById('secNeedle'),
         label = document.getElementById('secDialName'), list = document.getElementById('secDialList');
     if(!dial) return;
